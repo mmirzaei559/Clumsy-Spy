@@ -1165,7 +1165,7 @@ function openContactDialog() {
           </div>
           <div class="contact-row">
             <span class="contact-row__label">GitHub Project :</span>
-            <a class="contact-row__link" href="https://github.com/mmirzaei559/Bumbling-Spy" target="_blank" rel="noopener noreferrer">https://github.com/mmirzaei559/Bumbling-Spy</a>
+            <a class="contact-row__link" href="https://github.com/mmirzaei559/Clumsy-Spy" target="_blank" rel="noopener noreferrer">https://github.com/mmirzaei559/Clumsy-Spy</a>
           </div>
           <div class="contact-row">
             <span class="contact-row__label">Linkedin:</span>

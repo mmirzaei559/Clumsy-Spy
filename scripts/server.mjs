@@ -47,5 +47,5 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Bumbling-Spy preview: http://${host}:${port}/`);
+  console.log(`Clumsy Spy preview: http://${host}:${port}/`);
 });

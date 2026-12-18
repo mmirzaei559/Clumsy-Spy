@@ -629,7 +629,7 @@ export const UI_FIXES = {
   bg: {
     'app.title': 'Непохватен шпионин | Игра с думи и шпиони',
     'app.tagline': 'Игра с думи и шпиони',
-    'splash.aria': 'Въведение в Bumbling-Spy',
+    'splash.aria': 'Въведение в Clumsy Spy',
     'level.expert': 'Експерт',
   },
   ca: {
@@ -678,7 +678,7 @@ export const UI_FIXES = {
   },
   id: { 'level.intermediate': 'Menengah' },
   lt: { 'wheel.minutesSummary': '{n} minučių' },
-  ms: { 'splash.aria': 'Pengenalan Bumbling-Spy' },
+  ms: { 'splash.aria': 'Pengenalan Clumsy Spy' },
   nb: {
     'app.title': 'Klønete spion | Ord- og spionspill',
     'wheel.minutesSummary': '{n} minutter',
