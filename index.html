@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="جاسوس دست‌وپاچلفتی؛ بازی کلمه و جاسوس برای دورهمی‌ها با ۱۰۰۰ کلمه، سه سطح سختی و ۳ سوال مرتبط برای هر کلمه." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="جاسوس دست‌وپاچلفتی" />
+    <title>جاسوس دست‌وپاچلفتی | بازی کلمه و جاسوس</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icons/icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/setup.css" />
+    <link rel="stylesheet" href="./styles/game.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#374151" />
+          <stop offset="0.55" stop-color="#1F2937" />
+          <stop offset="1" stop-color="#111827" />
+        </linearGradient>
+        <linearGradient id="logoGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#C5E3EC" />
+          <stop offset="1" stop-color="#90D5EC" />
+        </linearGradient>
+        <symbol id="logo-mark" viewBox="0 0 128 128">
+          <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#logoBg)" />
+          <rect x="4" y="4" width="120" height="120" rx="34" fill="none" stroke="#93A4B8" stroke-opacity=".35" stroke-width="2" />
+          <circle cx="64" cy="46" r="38" fill="#90D5EC" opacity=".08" />
+          <path d="M36 98c4-15 14-22 28-22s24 7 28 22" fill="#374151" stroke="#93A4B8" stroke-width="2" stroke-linejoin="round" />
+          <path d="M57 79l7 9 7-9" fill="none" stroke="#F3F4F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M34 62c7-3.2 15.5-3.2 30 1.5 14.5-4.7 23-4.7 30-1.5l-4 10.8c-5.5-1.6-10.3-.8-14.6 2.1L64 81.4l-11.4-6.5c-4.3-2.9-9.1-3.7-14.6-2.1L34 62Z" fill="#0b1220" stroke="#90D5EC" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M44.8 69.4c3.8-4.4 10.9-4.6 14.8-.4-4.1 3.7-11.1 3.7-14.8.4Z" fill="#F3F4F6" />
+          <path d="M83.2 69.4c-3.8-4.4-10.9-4.6-14.8-.4 4.1 3.7 11.1 3.7 14.8.4Z" fill="#F3F4F6" />
+          <circle cx="54.6" cy="69.2" r="2" fill="#111827" />
+          <circle cx="73.4" cy="69.2" r="2" fill="#111827" />
+          <circle cx="55.3" cy="68.5" r=".7" fill="#90D5EC" />
+          <circle cx="74.1" cy="68.5" r=".7" fill="#90D5EC" />
+          <g transform="rotate(-5 64 48)">
+            <path d="M45 56l6-23c.8-3.2 3.6-5.3 6.9-5.3h12.2c3.3 0 6.1 2.1 6.9 5.3l6 23" fill="#1F2937" stroke="#93A4B8" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M40 57c0-3.9 3.1-7 7-7h34c3.9 0 7 3.1 7 7v1.5c0 2.5-2 4.5-4.5 4.5h-39c-2.5 0-4.5-2-4.5-4.5V57Z" fill="#0b1220" stroke="#93A4B8" stroke-width="2.2" />
+            <path d="M45 58.5h38" stroke="url(#logoGlow)" stroke-width="2.6" stroke-linecap="round" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="bg-stage" aria-hidden="true">
+      <span class="smoke smoke--1"></span>
+      <span class="smoke smoke--2"></span>
+      <span class="smoke smoke--3"></span>
+      <span class="smoke smoke--4"></span>
+      <span class="smoke smoke--5"></span>
+
+      <span class="sticker sticker--emoji" style="--x:5%; --y:15%; --size:34px; --rot:-14deg; --dur:9s; --delay:-2s;">😂</span>
+      <span class="sticker sticker--emoji" style="--x:84%; --y:8%; --size:30px; --rot:12deg; --dur:11s; --delay:-6s;">🤣</span>
+      <span class="sticker sticker--emoji" style="--x:79%; --y:66%; --size:28px; --rot:16deg; --dur:10s; --delay:-4s;">😆</span>
+      <span class="sticker sticker--emoji" style="--x:3%; --y:74%; --size:30px; --rot:-10deg; --dur:12s; --delay:-7s;">😹</span>
+      <span class="sticker sticker--emoji" style="--x:10%; --y:43%; --size:24px; --rot:8deg; --dur:8.5s; --delay:-1s;">🤪</span>
+      <span class="sticker sticker--emoji" style="--x:89%; --y:40%; --size:24px; --rot:-12deg; --dur:9.5s; --delay:-5s;">😜</span>
+      <span class="sticker sticker--emoji" style="--x:28%; --y:89%; --size:26px; --rot:-6deg; --dur:11.5s; --delay:-3s;">😝</span>
+      <span class="sticker sticker--emoji" style="--x:66%; --y:91%; --size:26px; --rot:10deg; --dur:10.5s; --delay:-8s;">😄</span>
+
+      <span class="sticker sticker--shape" style="--x:24%; --y:7%; --size:40px; --rot:-12deg; --dur:10s; --delay:-3s;">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M15 27c2.5 4 5.5 5.5 9 5.5s6.5-1.5 9-5.5"/><path d="M16 18.5c1.5-1.5 3.5-1.5 5 0M27 18.5c1.5-1.5 3.5-1.5 5 0"/></svg>
+      </span>
+      <span class="sticker sticker--shape" style="--x:92%; --y:26%; --size:30px; --rot:14deg; --dur:8s; --delay:-6s;">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M24 5l5.4 12.2L43 18.5 31.5 28l3.6 13L24 33.8 12.9 41l3.6-13L5 18.5l13.6-1.3L24 5Z"/></svg>
+      </span>
+      <span class="sticker sticker--shape" style="--x:12%; --y:27%; --size:28px; --rot:-9deg; --dur:9s; --delay:-4s;">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M24 41S7 30.5 7 18.5C7 12.7 11.2 9 16.2 9c3.3 0 6.2 1.7 7.8 4.4C25.6 10.7 28.5 9 31.8 9 36.8 9 41 12.7 41 18.5 41 30.5 24 41 24 41Z"/></svg>
+      </span>
+      <span class="sticker sticker--shape" style="--x:47%; --y:94%; --size:34px; --rot:8deg; --dur:11s; --delay:-7s;">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M24 5c2.5 8.5 7.5 13 16 15.5-8.5 2.5-13.5 7-16 15.5-2.5-8.5-7.5-13-16-15.5C16.5 18 21.5 13.5 24 5Z"/><path d="M39 31c1 3 2.8 4.6 6 5.5-3.2.9-5 2.6-6 5.5-1-2.9-2.8-4.6-6-5.5 3.2-.9 5-2.5 6-5.5Z"/></svg>
+      </span>
+      <span class="sticker sticker--shape" style="--x:55%; --y:4%; --size:42px; --rot:6deg; --dur:12s; --delay:-5s;">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 30c6-12 12 8 18-4s12 8 18-4"/><path d="M10 40c6-10 10 6 15-3s9 6 14-2"/></svg>
+      </span>
+      <span class="sticker sticker--shape" style="--x:90%; --y:83%; --size:26px; --rot:12deg; --dur:9.8s; --delay:-1.5s;">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9c0 8-4 11-4 17a7 7 0 0 0 14 0c0-3-2-5-3-8-2 3-3 4-4 6-1-5-1-10-3-15Z"/><path d="M32 15c0 6-3 8-3 13a5 5 0 0 0 10 0c0-5-4-7-7-13Z"/></svg>
+      </span>
+    </div>
+
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="تغییر به تم روشن" title="تغییر تم">
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+      </svg>
+    </button>
+
+    <div id="app">
+      <section id="splash" class="screen splash" aria-label="معرفی بازی جاسوس" data-i18n-aria-label="splash.aria">
+        <div class="splash__inner">
+          <div class="splash__logo">
+            <svg class="logo-svg" viewBox="0 0 128 128" aria-hidden="true"><use href="#logo-mark"></use></svg>
+          </div>
+          <h1 class="splash__title" data-i18n="app.name">جاسوس دست‌وپاچلفتی</h1>
+          <p class="splash__tagline" data-i18n="splash.tagline">هر کلمه یک راز است</p>
+          <div class="splash__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="splash__version" data-i18n="splash.version">نسخه ۱.۱.۰</div>
+      </section>
+
+      <section id="setup-screen" class="screen setup-screen" hidden aria-labelledby="setup-title">
+        <header class="brand-row">
+          <div class="brand">
+            <button id="contact-trigger" class="brand__logo-button" type="button" aria-label="تماس با من" data-i18n-aria-label="contact.openAria">
+              <svg class="logo-svg brand__logo" viewBox="0 0 128 128" aria-hidden="true"><use href="#logo-mark"></use></svg>
+            </button>
+            <div class="brand__text">
+              <span class="brand__name" data-i18n="app.name">جاسوس دست‌وپاچلفتی</span>
+              <span class="brand__sub" data-i18n="app.tagline">بازی کلمه و جاسوس</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="setup-content">
+          <div class="hero-copy">
+            <div class="hero-top">
+              <p class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n="setup.ready">آماده‌ی یک دور تازه</span></p>
+              <div class="language-picker" id="language-picker">
+                <select id="language-select" class="language-select" aria-label="زبان" data-i18n-aria-label="language.label" tabindex="-1" aria-hidden="true"></select>
+                <button id="language-trigger" class="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" aria-label="زبان" data-i18n-aria-label="language.label">
+                  <svg class="language-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3C9.5 5.7 8.2 8.7 8.2 12s1.3 6.3 3.8 9"/></svg>
+                  <span id="language-trigger-value" class="language-trigger__value" dir="auto">فارسی</span>
+                  <svg class="language-trigger__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <ul id="language-menu" class="language-menu" role="listbox" aria-label="زبان" data-i18n-aria-label="language.label" tabindex="-1" hidden></ul>
+              </div>
+            </div>
+            <h1 id="setup-title" data-i18n="setup.title">دور بازی را بچین</h1>
+            <p class="hero-sub" data-i18n="setup.subtitle">هر ستون را با انگشت بالا یا پایین بکش تا تنظیم شود.</p>
+          </div>
+
+          <section class="picker-card" aria-label="تنظیمات بازی" data-i18n-aria-label="setup.pickerAria">
+            <div id="wheels" class="wheels"></div>
+            <div class="picker-footer">
+              <div id="live-summary" class="picker-summary" aria-live="polite"></div>
+              <span class="picker-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+                <span data-i18n="setup.hint">بالا یا پایین بکش</span>
+              </span>
+            </div>
+          </section>
+
+          <section class="memory-card" aria-labelledby="memory-title">
+            <div class="memory-card__top">
+              <div class="memory-title-wrap">
+                <span class="memory-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.1 4.5 2.9 5.8V19a2 2 0 0 0 2 2h4.2a2 2 0 0 0 2-2v-3.2A7 7 0 0 0 12 3Z"/><path d="M9.5 9.5h5M9.5 12.5h5M10 21v-2.5M14 21v-2.5"/></svg>
+                </span>
+                <div>
+                  <h2 id="memory-title" data-i18n="memory.title">حافظه کلمات</h2>
+                  <p id="memory-sub" data-i18n="memory.subtitle.default">کلمه‌های دیده‌شده دیگر تکرار نمی‌شوند؛ حتی اگر بازی را ریست کنی.</p>
+                </div>
+              </div>
+              <span id="memory-cycle" class="cycle-badge">دوره ۱</span>
+            </div>
+            <div id="memory-progress" class="memory-progress" role="progressbar" aria-label="پیشرفت استفاده از کلمات" data-i18n-aria-label="memory.progressAria" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+              <span id="memory-bar"></span>
+            </div>
+            <div class="memory-stats">
+              <span id="memory-used"><b>۰</b> از ۱۰۰۰ کلمه استفاده شده</span>
+              <span id="memory-remaining">۱۰۰۰ کلمه باقی مانده</span>
+            </div>
+            <div id="memory-levels" class="memory-levels"></div>
+          </section>
+        </div>
+
+        <div class="setup-cta">
+          <p id="level-warning" class="level-warning" hidden></p>
+          <button id="start-button" class="btn btn-primary btn-lg btn-start" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+            <span data-i18n="common.start">شروع بازی</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" hidden aria-labelledby="game-title">
+        <header class="game-topbar">
+          <div class="brand brand--compact">
+            <svg class="logo-svg brand__logo" viewBox="0 0 128 128" aria-hidden="true"><use href="#logo-mark"></use></svg>
+            <div class="brand__text">
+              <span class="brand__name" data-i18n="app.name">جاسوس دست‌وپاچلفتی</span>
+              <span class="brand__sub" data-i18n="app.tagline">بازی کلمه و جاسوس</span>
+            </div>
+          </div>
+          <div class="game-meta">
+            <span id="game-cycle" class="pill">دوره ۱</span>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <section id="timer-card" class="timer-card" aria-label="تایمر بازی" data-i18n-aria-label="timer.cardAria">
+            <div class="timer-card__head">
+              <div class="timer-label-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+                <span id="timer-label">زمان باقی‌مانده</span>
+              </div>
+              <span id="timer-state" class="timer-state" data-state="running">در حال اجرا</span>
+            </div>
+            <div id="timer-digits" class="timer-digits" role="timer" aria-live="off" dir="ltr">۰۵:۰۰</div>
+            <div id="timer-progress" class="timer-progress" role="progressbar" aria-label="زمان باقی‌مانده" data-i18n-aria-label="timer.progressAria" aria-valuemin="0" aria-valuemax="300" aria-valuenow="300">
+              <span id="timer-bar"></span>
+            </div>
+            <div class="timer-actions">
+              <button id="stop-button" class="btn btn-soft" type="button">
+                <svg id="stop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                <span id="stop-label">استاپ</span>
+              </button>
+              <button id="reset-button-top" class="btn btn-danger-soft" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                <span data-i18n="reset.game">ریست بازی</span>
+              </button>
+            </div>
+          </section>
+
+          <div id="play-stage" class="play-stage" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="timeup-banner" class="timeup-banner" role="alert" aria-live="assertive" hidden>
+      <span class="timeup-banner__dot" aria-hidden="true"></span>
+      <span class="timeup-banner__text" data-i18n="timer.bannerEnded">وقت مسابقه به پایان رسید</span>
+      <button id="timeup-banner-close" class="timeup-banner__close" type="button" aria-label="بستن بنر" data-i18n-aria-label="timer.bannerClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <div id="dialog-root"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

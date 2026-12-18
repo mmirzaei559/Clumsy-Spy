@@ -1,0 +1,52 @@
+export const LANGUAGES = [
+  { code: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr' },
+  { code: 'fa', nativeName: 'فارسی', englishName: 'Persian', dir: 'rtl', digits: '۰۱۲۳۴۵۶۷۸۹' },
+  { code: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl', digits: '٠١٢٣٤٥٦٧٨٩' },
+  { code: 'zh-Hans', nativeName: '简体中文', englishName: 'Chinese (Simplified)', dir: 'ltr' },
+  { code: 'ru', nativeName: 'Русский', englishName: 'Russian', dir: 'ltr' },
+  { code: 'fr', nativeName: 'Français', englishName: 'French', dir: 'ltr' },
+  { code: 'ko', nativeName: '한국어', englishName: 'Korean', dir: 'ltr' },
+  { code: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi', dir: 'ltr' },
+  { code: 'nl', nativeName: 'Nederlands', englishName: 'Dutch', dir: 'ltr' },
+  { code: 'sv', nativeName: 'Svenska', englishName: 'Swedish', dir: 'ltr' },
+  { code: 'nb', nativeName: 'Norsk bokmål', englishName: 'Norwegian (Bokmål)', dir: 'ltr' },
+  { code: 'da', nativeName: 'Dansk', englishName: 'Danish', dir: 'ltr' },
+  { code: 'fi', nativeName: 'Suomi', englishName: 'Finnish', dir: 'ltr' },
+  { code: 'es', nativeName: 'Español', englishName: 'Spanish', dir: 'ltr' },
+  { code: 'pt-BR', nativeName: 'Português (Brasil)', englishName: 'Portuguese (Brazil)', dir: 'ltr' },
+  { code: 'ja', nativeName: '日本語', englishName: 'Japanese', dir: 'ltr' },
+  { code: 'ur', nativeName: 'اردو', englishName: 'Urdu', dir: 'rtl', digits: '۰۱۲۳۴۵۶۷۸۹' },
+  { code: 'tr', nativeName: 'Türkçe', englishName: 'Turkish', dir: 'ltr' },
+  { code: 'hy', nativeName: 'Հայերեն', englishName: 'Armenian', dir: 'ltr' },
+  { code: 'sw', nativeName: 'Kiswahili', englishName: 'Swahili', dir: 'ltr' },
+  { code: 'sr', nativeName: 'Српски', englishName: 'Serbian', dir: 'ltr' },
+  { code: 'cs', nativeName: 'Čeština', englishName: 'Czech', dir: 'ltr' },
+  { code: 'pl', nativeName: 'Polski', englishName: 'Polish', dir: 'ltr' },
+  { code: 'it', nativeName: 'Italiano', englishName: 'Italian', dir: 'ltr' },
+  { code: 'ms', nativeName: 'Bahasa Melayu', englishName: 'Malay', dir: 'ltr' },
+  { code: 'ha', nativeName: 'Hausa', englishName: 'Hausa', dir: 'ltr' },
+  { code: 'ps', nativeName: 'پښتو', englishName: 'Pashto', dir: 'rtl', digits: '۰۱۲۳۴۵۶۷۸۹' },
+  { code: 'de', nativeName: 'Deutsch', englishName: 'German', dir: 'ltr' },
+  { code: 'id', nativeName: 'Bahasa Indonesia', englishName: 'Indonesian', dir: 'ltr' },
+  { code: 'vi', nativeName: 'Tiếng Việt', englishName: 'Vietnamese', dir: 'ltr' },
+  { code: 'th', nativeName: 'ไทย', englishName: 'Thai', dir: 'ltr' },
+  { code: 'bn', nativeName: 'বাংলা', englishName: 'Bengali', dir: 'ltr', digits: '০১২৩৪৫৬৭৮৯' },
+  { code: 'uk', nativeName: 'Українська', englishName: 'Ukrainian', dir: 'ltr' },
+  { code: 'ro', nativeName: 'Română', englishName: 'Romanian', dir: 'ltr' },
+  { code: 'el', nativeName: 'Ελληνικά', englishName: 'Greek', dir: 'ltr' },
+  { code: 'hu', nativeName: 'Magyar', englishName: 'Hungarian', dir: 'ltr' },
+  { code: 'bg', nativeName: 'Български', englishName: 'Bulgarian', dir: 'ltr' },
+  { code: 'hr', nativeName: 'Hrvatski', englishName: 'Croatian', dir: 'ltr' },
+  { code: 'sk', nativeName: 'Slovenčina', englishName: 'Slovak', dir: 'ltr' },
+  { code: 'ca', nativeName: 'Català', englishName: 'Catalan', dir: 'ltr' },
+  { code: 'fil', nativeName: 'Filipino', englishName: 'Filipino', dir: 'ltr' },
+  { code: 'lt', nativeName: 'Lietuvių', englishName: 'Lithuanian', dir: 'ltr' },
+];
+
+export const DEFAULT_LANGUAGE = 'fa';
+
+export const LANGUAGE_BY_CODE = Object.fromEntries(
+  LANGUAGES.map((language) => [language.code, language]),
+);
+
+export const RTL_LANGUAGES = LANGUAGES.filter((language) => language.dir === 'rtl').map((language) => language.code);
