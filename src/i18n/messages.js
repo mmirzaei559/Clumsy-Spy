@@ -1,8 +1,8 @@
 export const UI_FA = {
-  'app.name': 'جاسوس دست‌وپاچلفتی',
+  'app.name': 'Bumbling-Spy',
   'app.tagline': 'بازی کلمه و جاسوس',
-  'app.title': 'جاسوس دست‌وپاچلفتی | بازی کلمه و جاسوس',
-  'meta.description': 'جاسوس دست‌وپاچلفتی؛ بازی کلمه و جاسوس برای دورهمی‌ها با ۱۰۰۰ کلمه، سه سطح سختی و ۳ سوال مرتبط برای هر کلمه.',
+  'app.title': 'Bumbling-Spy | بازی کلمه و جاسوس',
+  'meta.description': 'Bumbling-Spy؛ بازی کلمه و جاسوس برای دورهمی‌ها با ۱۰۰۰ کلمه، سه سطح سختی و ۳ سوال مرتبط برای هر کلمه.',
   'splash.aria': 'معرفی بازی جاسوس',
   'splash.tagline': 'هر کلمه یک راز است',
   'splash.version': 'نسخه {version}',
@@ -117,11 +117,11 @@ export const UI_FA = {
 };
 
 export const UI_EN = {
-  'app.name': 'Clumsy Spy',
+  'app.name': 'Bumbling-Spy',
   'app.tagline': 'Word & Spy Game',
-  'app.title': 'Clumsy Spy | Word & Spy Game',
-  'meta.description': 'Clumsy Spy; a word-and-spy party game with 1,000 words, three difficulty levels, and 3 tailored questions for every word.',
-  'splash.aria': 'Clumsy Spy intro',
+  'app.title': 'Bumbling-Spy | Word & Spy Game',
+  'meta.description': 'Bumbling-Spy; a word-and-spy party game with 1,000 words, three difficulty levels, and 3 tailored questions for every word.',
+  'splash.aria': 'Bumbling-Spy intro',
   'splash.tagline': 'Every word is a secret',
   'splash.version': 'Version {version}',
   'theme.toLight': 'Switch to light theme',

@@ -1,9 +1,9 @@
 {
-  "name": "clumsy-spy",
+  "name": "bumbling-spy",
   "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Clumsy Spy — Persian word and spy party game with 1,000 words, three difficulty levels, and 3 tailored questions per word.",
+  "description": "Bumbling-Spy — Persian word and spy party game with 1,000 words, three difficulty levels, and 3 tailored questions per word.",
   "scripts": {
     "start": "node scripts/server.mjs",
     "serve": "node scripts/server.mjs",

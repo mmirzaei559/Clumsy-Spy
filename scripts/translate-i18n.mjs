@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const localesDir = path.join(root, 'src', 'i18n', 'locales');
 mkdirSync(localesDir, { recursive: true });
 
-const cachePath = path.join(os.tmpdir(), 'clumsy-spy-i18n-cache.json');
+const cachePath = path.join(os.tmpdir(), 'bumbling-spy-i18n-cache.json');
 if (!existsSync(cachePath)) writeFileSync(cachePath, '{}');
 const cache = JSON.parse(readFileSync(cachePath, 'utf8'));
 

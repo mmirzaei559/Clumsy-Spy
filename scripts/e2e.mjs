@@ -1047,7 +1047,7 @@ async function runOfflinePwaFlow() {
   try {
     await context.setOffline(true);
     await page.reload({ waitUntil: 'load', timeout: 10000 });
-    assert.equal(await page.title(), 'جاسوس دست‌وپاچلفتی | بازی کلمه و جاسوس');
+    assert.equal(await page.title(), 'Bumbling-Spy | بازی کلمه و جاسوس');
     assert.equal(await page.locator('#splash').isVisible(), true);
     assert.equal(await page.locator('#setup-screen').isVisible(), false);
     assert.equal(await page.locator('link[rel="manifest"]').count(), 1);
