@@ -1160,16 +1160,12 @@ function openContactDialog() {
         <h2 id="contact-dialog-title">${escapeHTML(t('contact.title'))}</h2>
         <div class="contact-list">
           <div class="contact-row">
-            <span class="contact-row__label">GitHub :</span>
-            <a class="contact-row__link" href="https://github.com/mmirzaei559" target="_blank" rel="noopener noreferrer">https://github.com/mmirzaei559</a>
-          </div>
-          <div class="contact-row">
             <span class="contact-row__label">GitHub Project :</span>
             <a class="contact-row__link" href="https://github.com/mmirzaei559/Clumsy-Spy" target="_blank" rel="noopener noreferrer">https://github.com/mmirzaei559/Clumsy-Spy</a>
           </div>
           <div class="contact-row">
             <span class="contact-row__label">Linkedin:</span>
-            <a class="contact-row__link" href="https://www.linkedin.com/in/mmirzaei559/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/mmirzaei559/</a>
+            <a class="contact-row__link" href="https://www.linkedin.com/in/mmirzaei559" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/mmirzaei559</a>
           </div>
         </div>
         <div class="modal__actions modal__actions--single">
