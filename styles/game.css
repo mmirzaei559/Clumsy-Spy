@@ -51,8 +51,6 @@ html[dir='ltr'] .game-topbar {
   border-radius: 26px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
-  backdrop-filter: blur(22px) saturate(130%);
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 
@@ -294,8 +292,6 @@ html[dir='ltr'] .game-topbar {
 .word-card--ready {
   background: var(--surface);
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
-  backdrop-filter: blur(22px) saturate(130%);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -567,8 +563,6 @@ html[dir='ltr'] .game-topbar {
   border-radius: 28px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
-  backdrop-filter: blur(22px) saturate(130%);
 }
 
 .clue-card::before {
@@ -722,8 +716,6 @@ html[dir='ltr'] .game-topbar {
   border-radius: 22px;
   background: var(--surface-3);
   box-shadow: var(--shadow-soft);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
 }
 
 .report-head {
@@ -828,8 +820,6 @@ html[dir='ltr'] .game-topbar {
   align-items: center;
   justify-content: center;
   background: var(--overlay-bg);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   animation: fadeIn 0.2s ease both;
 }
 

@@ -48,6 +48,7 @@ const state = {
   language: getCurrentLanguage().code,
   settings: { ...DEFAULT_SETTINGS },
   memory: { cycle: 1, used: [] },
+  memorySummary: null,
   spyHistory: createSpyHistory(),
   round: 1,
   screen: 'splash',
@@ -370,7 +371,7 @@ function applySettingChange(key, value, direction = 0) {
   }
 
   updateLiveSummary();
-  renderMemory();
+  if (key === 'level') updateLevelSelection();
   safeVibrate(6);
 }
 
@@ -441,6 +442,7 @@ function advanceRound() {
 
 function renderMemory() {
   const summary = getMemorySummary(state.memory);
+  state.memorySummary = summary;
   const totalText = formatNumber(TOTAL_WORDS);
   renderRound();
   dom.memoryBar.style.width = `${summary.progressPercent}%`;
@@ -475,6 +477,14 @@ function renderMemory() {
     </div>`;
   }).join('');
 
+  renderLevelWarning(summary);
+}
+
+function updateLevelSelection(summary = state.memorySummary || getMemorySummary(state.memory)) {
+  dom.memoryLevels.querySelectorAll('.level-chip').forEach((chip, index) => {
+    const level = LEVELS[index];
+    if (level) chip.classList.toggle('is-active', state.settings.level === level.id);
+  });
   renderLevelWarning(summary);
 }
 
@@ -1472,7 +1482,9 @@ function setupLanguagePickers(languages) {
       menu.hidden = false;
       const selectedIndex = picker.items.findIndex((item) => item.dataset.code === select.value);
       setActive(selectedIndex >= 0 ? selectedIndex : 0);
-      scrollActiveIntoView();
+      window.requestAnimationFrame(() => {
+        if (picker.isOpen) scrollActiveIntoView();
+      });
     };
 
     const choose = (code) => {

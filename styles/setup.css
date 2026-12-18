@@ -154,6 +154,7 @@ html[dir='ltr'] .brand-row {
   color: var(--text);
   box-shadow: var(--shadow);
   list-style: none;
+  contain: layout style;
   transform-origin: top center;
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
@@ -283,8 +284,6 @@ html[dir='ltr'] .brand-row {
   border-radius: 28px;
   background: var(--surface);
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
-  backdrop-filter: blur(22px) saturate(130%);
 }
 
 .picker-card::before {
@@ -483,8 +482,6 @@ html[dir='ltr'] .brand-row {
   border-radius: 22px;
   background: var(--surface-3);
   box-shadow: var(--shadow-soft);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
 }
 
 .memory-card__top {

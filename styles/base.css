@@ -12,10 +12,10 @@
   --font-emoji: 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji', sans-serif;
   --bg: #111827;
   --bg-end: #0b1220;
-  --surface: rgba(31, 41, 55, 0.72);
+  --surface: rgba(31, 41, 55, 0.88);
   --surface-solid: #1F2937;
   --surface-2: #374151;
-  --surface-3: rgba(31, 41, 55, 0.58);
+  --surface-3: rgba(31, 41, 55, 0.78);
   --modal-bg: #1F2937;
   --text: #F3F4F6;
   --text-soft: #dbe3ee;
@@ -74,10 +74,10 @@
   color-scheme: light;
   --bg: #FAEEE7;
   --bg-end: #F3E0D7;
-  --surface: rgba(255, 250, 246, 0.82);
+  --surface: rgba(255, 250, 246, 0.92);
   --surface-solid: #FFF8F3;
   --surface-2: #F1DED6;
-  --surface-3: rgba(255, 250, 246, 0.64);
+  --surface-3: rgba(255, 250, 246, 0.84);
   --modal-bg: #FFF8F3;
   --text: #325288;
   --text-soft: #3F5E97;
@@ -484,14 +484,15 @@ button:focus {
 .smoke {
   position: absolute;
   border-radius: 50%;
-  filter: blur(72px);
-  mix-blend-mode: var(--smoke-blend);
   opacity: var(--o);
+  transition: background 0.4s ease;
+}
+
+body[data-screen='splash'] .smoke {
   animation: smokeDrift var(--dur) ease-in-out infinite alternate,
     smokePulse var(--pulse-dur) ease-in-out infinite;
   animation-delay: var(--drift-delay), var(--pulse-delay);
   will-change: transform, opacity;
-  transition: background 0.4s ease;
 }
 
 .smoke--1 {
@@ -644,8 +645,6 @@ body:not([data-screen='splash']) .bg-stage .sticker {
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow-soft);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
   cursor: pointer;
   transition: transform 0.18s ease, background 0.25s ease, border-color 0.25s ease,
     color 0.25s ease;
