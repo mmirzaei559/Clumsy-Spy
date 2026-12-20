@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS = {
   spies: 1,
   level: 'intermediate',
   minutes: 5,
+  showTopic: false,
 };
 
 const VALID_LEVELS = new Set(LEVELS.map((level) => level.id));
@@ -45,7 +46,8 @@ export function normalizeSettings(raw) {
   const spies = clampInt(source.spies, 1, maxSpies(players), DEFAULT_SETTINGS.spies);
   const minutes = clampInt(source.minutes, LIMITS.minMinutes, LIMITS.maxMinutes, DEFAULT_SETTINGS.minutes);
   const level = VALID_LEVELS.has(source.level) ? source.level : DEFAULT_SETTINGS.level;
-  return { players, spies, level, minutes };
+  const showTopic = typeof source.showTopic === 'boolean' ? source.showTopic : DEFAULT_SETTINGS.showTopic;
+  return { players, spies, level, minutes, showTopic };
 }
 
 function readJson(key) {

@@ -12,6 +12,29 @@ export const LEVELS = [
 
 export const LEVEL_BY_ID = Object.fromEntries(LEVELS.map((level) => [level.id, level]));
 
+const NON_JOB_PEOPLE = new Set(['دانش‌آموز', 'همسایه', 'دوست', 'مادر', 'پدر']);
+const TOPIC_BY_CATEGORY = {
+  food: 'food',
+  object: 'object',
+  animal: 'animal',
+  nature: 'nature',
+  place: 'place',
+  body: 'body',
+  activity: 'activity',
+  concept: 'concept',
+  vehicle: 'vehicle',
+  clothing: 'clothing',
+  fun: 'fun',
+};
+
+export function getWordTopic(entry) {
+  if (!entry) return 'concept';
+  if (entry.category === 'person') {
+    return NON_JOB_PEOPLE.has(entry.word) ? 'person' : 'job';
+  }
+  return TOPIC_BY_CATEGORY[entry.category] || 'concept';
+}
+
 export const WORD_BANK_BY_CATEGORY = {
   beginner: BEGINNER_WORDS,
   intermediate: INTERMEDIATE_WORDS,

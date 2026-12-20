@@ -1,5 +1,5 @@
 import { ICONS } from './icons.js';
-import { LEVELS, LEVEL_BY_ID, TOTAL_WORDS, buildClueDeck } from './words.js';
+import { LEVELS, LEVEL_BY_ID, TOTAL_WORDS, buildClueDeck, getWordTopic } from './words.js';
 import {
   LIMITS,
   DEFAULT_SETTINGS,
@@ -40,7 +40,7 @@ const SPLASH_EXIT_DURATION_MS = 400;
 const REVEAL_DURATION_MS = 5000;
 const REVEAL_TICK_MS = 80;
 const TIMER_TICK_MS = 200;
-const APP_VERSION = '1.1.4';
+const APP_VERSION = '1.1.5';
 const WHEEL_ORDER = ['players', 'spies', 'level', 'minutes'];
 
 const state = {
@@ -148,6 +148,7 @@ function cacheDom() {
   dom.liveSummary = $id('live-summary');
   dom.levelWarning = $id('level-warning');
   dom.startButton = $id('start-button');
+  dom.showTopic = $id('show-topic');
   dom.memoryCycle = $id('memory-cycle');
   dom.memorySub = $id('memory-sub');
   dom.memoryProgress = $id('memory-progress');
@@ -544,6 +545,7 @@ function showSetup() {
   dom.setupScreen.classList.remove('is-entering');
   void dom.setupScreen.offsetWidth;
   dom.setupScreen.classList.add('is-entering');
+  if (dom.showTopic) dom.showTopic.checked = Boolean(state.settings.showTopic);
   updateAllWheels();
   updateLiveSummary();
   renderMemory();
@@ -802,6 +804,12 @@ function nextButtonHTML(label, enabled = false, ready = false) {
   return `<button class="btn btn-primary btn-lg btn-next${ready ? ' is-ready' : ''}" id="next-player-button" type="button" ${enabled ? '' : 'disabled'}>${isRtlLayout() ? ICONS.arrowLeft : ICONS.arrowRight}<span>${label}</span></button>`;
 }
 
+function wordTopicHTML(game) {
+  if (!game || !game.settings || !game.settings.showTopic) return '';
+  const topic = getWordTopic(game.word);
+  return `<div class="topic-card" id="topic-card">${escapeHTML(t(`topic.${topic}`))}</div>`;
+}
+
 function handoffHTML(game) {
   const playerNo = game.currentPlayer + 1;
   const total = game.settings.players;
@@ -847,6 +855,7 @@ function revealHTML(game) {
         ${eyebrowHTML}
         <h2 id="game-title">${escapeHTML(t('reveal.title'))}</h2>
       </div>
+      ${wordTopicHTML(game)}
       <div class="word-card word-card--reveal" id="word-card" role="img" aria-label="${escapeHTML(t('reveal.cardAria', { role: roleText }))}">
         <span class="word-card__role-label">${escapeHTML(t('reveal.roleLabel'))}</span>
         <p class="${wordClass}">${escapeHTML(roleText)}</p>
@@ -867,6 +876,7 @@ function revealHTML(game) {
       ${eyebrowHTML}
       <h2 id="game-title">${escapeHTML(t(isLast ? 'reveal.replayTitle.last' : 'reveal.replayTitle.notLast'))}</h2>
     </div>
+    ${wordTopicHTML(game)}
     <button class="word-card word-card--hidden word-card--retappable" id="word-card" type="button" aria-label="${escapeHTML(t('reveal.hiddenCardAria', { seconds: formatNumber(5) }))}">
       <span class="word-card__chip">${ICONS.eye} ${escapeHTML(t('reveal.hiddenChip'))}</span>
       <span class="word-card__orb">${ICONS.eyeOff}</span>
@@ -1685,6 +1695,13 @@ function bindStaticEvents() {
   });
   if (dom.contactTrigger) dom.contactTrigger.addEventListener('click', openContactDialog);
   dom.startButton.addEventListener('click', onStartClick);
+  if (dom.showTopic) {
+    dom.showTopic.addEventListener('change', () => {
+      state.settings = normalizeSettings({ ...state.settings, showTopic: dom.showTopic.checked });
+      saveSettings(state.settings);
+      safeVibrate(6);
+    });
+  }
   dom.stopButton.addEventListener('click', toggleTimer);
   dom.resetButtonTop.addEventListener('click', openResetDialog);
   if (dom.timeUpBannerClose) {
@@ -1710,6 +1727,7 @@ async function init() {
   state.settings = normalizeSettings(loadSettings());
   state.memory = normalizeMemory(loadMemory());
   state.storageOk = isStorageAvailable();
+  if (dom.showTopic) dom.showTopic.checked = Boolean(state.settings.showTopic);
 
   populateLanguageSelects();
   const savedLanguage = loadSavedLanguage();

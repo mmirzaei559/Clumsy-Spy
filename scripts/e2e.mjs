@@ -265,7 +265,7 @@ async function runMainFlow() {
   assert.equal(clampedSpies.nextPlaceholder, true);
   assert.ok(norm(await page.locator('#live-summary').textContent()).includes('۴ بازیکن'));
   assert.ok(norm(await page.locator('#live-summary').textContent()).includes('۱ جاسوس'));
-  assert.deepEqual((await getStored(page)).settings, { players: 4, spies: 1, level: 'intermediate', minutes: 5 });
+  assert.deepEqual((await getStored(page)).settings, { players: 4, spies: 1, level: 'intermediate', minutes: 5, showTopic: false });
 
   await page.locator('.wheel[data-wheel="players"] .wheel__row--prev').click();
   await sleep(page, 40);
@@ -313,7 +313,7 @@ async function runMainFlow() {
   for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowUp');
   assert.equal((await wheelInfo(page, 'minutes')).value, '5');
   await assertWheelRowsFit(page, 'adjusted setup');
-  assert.deepEqual((await getStored(page)).settings, { players: 5, spies: 1, level: 'intermediate', minutes: 5 });
+  assert.deepEqual((await getStored(page)).settings, { players: 5, spies: 1, level: 'intermediate', minutes: 5, showTopic: false });
 
   await page.locator('#start-button').click();
   await page.locator('#game-screen').waitFor({ state: 'visible' });
@@ -745,7 +745,7 @@ async function runCycleBoundaryFlow() {
   await page.locator('.clue-card').waitFor({ state: 'visible' });
   assert.equal(roles.filter((role) => role === 'جاسوس').length, 1);
   assert.equal(roles.filter((role) => role !== 'جاسوس').every((role) => role === 'کلوچه سنتی'), true);
-  assert.equal(norm(await page.locator('#clue-text').innerText()).replace(/[«»]/g, ''), 'شیرین یا شور؟');
+  assert.equal(norm(await page.locator('#clue-text').innerText()).replace(/[«»]/g, ''), 'فرش یا قنادی؟');
   await shot(page, 'discussion-cookie');
   let stored = await getStored(page);
   assert.equal(stored.memory.used.length, 1000);
