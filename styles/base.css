@@ -99,9 +99,9 @@
   --chip-bg: rgba(217, 96, 152, 0.14);
   --chip-text: #A8326D;
   --track-bg: rgba(50, 82, 136, 0.12);
-  --progress-fill: linear-gradient(90deg, #24A19C, #D96098);
-  --wheel-line: #24A19C;
-  --wheel-glow: rgba(36, 161, 156, 0.35);
+  --progress-fill: linear-gradient(90deg, #24A19C, #325288 58%, #b45309);
+  --wheel-line: #325288;
+  --wheel-glow: rgba(50, 82, 136, 0.28);
   --danger-bg: rgba(190, 46, 104, 0.08);
   --danger-text: #B42B65;
   --danger-border: rgba(190, 46, 104, 0.24);
@@ -118,11 +118,11 @@
   --smoke-2: #D96098;
   --smoke-3: #325288;
   --smoke-4: #FAEEE7;
-  --smoke-5: #D96098;
+  --smoke-5: #c4692d;
   --sticker-color: #325288;
   --sticker-o: 0.22;
   --bg-glow-1: rgba(36, 161, 156, 0.2);
-  --bg-glow-2: rgba(217, 96, 152, 0.14);
+  --bg-glow-2: rgba(180, 83, 9, 0.10);
   --dot-bg: rgba(50, 82, 136, 0.16);
   --dot-visited-bg: rgba(50, 82, 136, 0.36);
   --mallard: #24A19C;
@@ -691,6 +691,25 @@ html[dir='ltr'] .theme-toggle {
 [data-theme='light'] .theme-toggle__icon--moon {
   opacity: 1;
   transform: rotate(0) scale(1);
+}
+
+@media (max-height: 800px) and (max-width: 560px) {
+  .theme-toggle {
+    top: max(9px, env(safe-area-inset-top));
+    left: max(9px, env(safe-area-inset-left));
+    width: 38px;
+    height: 38px;
+  }
+
+  html[dir='ltr'] .theme-toggle {
+    left: auto;
+    right: max(9px, env(safe-area-inset-right));
+  }
+
+  .theme-toggle__icon {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .splash {

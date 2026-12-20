@@ -378,10 +378,10 @@ async function runMainFlow() {
     assert.ok(style.dx <= 2, `word must be horizontally centered (${style.dx})`);
     assert.ok(style.dy <= 5, `word must be vertically centered (${style.dy})`);
     if (role === 'جاسوس') {
-      assert.equal(style.fontSize, '15px');
+      assert.equal(style.fontSize, '18px');
       assert.ok(style.className.includes('word-text--spy'));
     } else {
-      assert.equal(style.fontSize, '20px');
+      assert.equal(style.fontSize, '24px');
       assert.equal(style.className.includes('word-text--spy'), false);
     }
     return role;

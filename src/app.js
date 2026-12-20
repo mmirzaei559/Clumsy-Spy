@@ -40,7 +40,7 @@ const SPLASH_EXIT_DURATION_MS = 400;
 const REVEAL_DURATION_MS = 5000;
 const REVEAL_TICK_MS = 80;
 const TIMER_TICK_MS = 200;
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.1.2';
 const WHEEL_ORDER = ['players', 'spies', 'level', 'minutes'];
 
 const state = {
@@ -1178,22 +1178,17 @@ function openContactDialog() {
             <a class="contact-row__link" href="https://www.linkedin.com/in/mmirzaei559" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/mmirzaei559</a>
           </div>
         </div>
-        <div class="modal__actions modal__actions--single">
-          <button class="btn btn-soft" id="contact-dialog-dismiss" type="button">${ICONS.close}<span>${escapeHTML(t('contact.close'))}</span></button>
-        </div>
       </div>
     </div>`;
 
   const backdrop = dom.dialogRoot.querySelector('.modal-backdrop');
   const modal = dom.dialogRoot.querySelector('.modal');
   const closeButton = $id('contact-dialog-close');
-  const dismissButton = $id('contact-dialog-dismiss');
 
   dom.app.setAttribute('inert', '');
   dom.themeToggle.disabled = true;
 
   closeButton.addEventListener('click', () => closeContactDialog());
-  dismissButton.addEventListener('click', () => closeContactDialog());
   backdrop.addEventListener('click', (event) => {
     if (event.target === backdrop) closeContactDialog();
   });
