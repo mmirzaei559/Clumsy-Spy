@@ -40,7 +40,7 @@ const SPLASH_EXIT_DURATION_MS = 400;
 const REVEAL_DURATION_MS = 5000;
 const REVEAL_TICK_MS = 80;
 const TIMER_TICK_MS = 200;
-const APP_VERSION = '1.1.3';
+const APP_VERSION = '1.1.4';
 const WHEEL_ORDER = ['players', 'spies', 'level', 'minutes'];
 
 const state = {
@@ -61,6 +61,7 @@ const dom = {};
 let wheelEls = {};
 let languageSelects = [];
 const languagePickers = [];
+let languageRequestId = 0;
 let splashTimer = null;
 let splashExitTimer = null;
 let storageWarned = false;
@@ -769,8 +770,9 @@ function updateTimerUI() {
 
   dom.stopButton.disabled = !timer.started || timer.ended;
   const mode = timer.started && !timer.ended && !timer.running ? 'paused' : 'idle';
-  if (dom.stopButton.dataset.mode !== mode) {
-    dom.stopButton.dataset.mode = mode;
+  const stopKey = `${mode}:${state.language}`;
+  if (dom.stopButton.dataset.mode !== stopKey) {
+    dom.stopButton.dataset.mode = stopKey;
     dom.stopButton.innerHTML = mode === 'paused'
       ? `${ICONS.play}<span id="stop-label">${escapeHTML(t('timer.resume'))}</span>`
       : `${ICONS.pause}<span id="stop-label">${escapeHTML(t('timer.pause'))}</span>`;
@@ -1347,12 +1349,16 @@ function confirmReset() {
   resetGameToSetup();
 }
 
-function showToast(message, icon = 'info', duration = 3600) {
+function clearToast() {
   if (toastTimeout) {
     clearTimeout(toastTimeout);
     toastTimeout = null;
   }
-  dom.toastRegion.innerHTML = '';
+  if (dom.toastRegion) dom.toastRegion.innerHTML = '';
+}
+
+function showToast(message, icon = 'info', duration = 3600) {
+  clearToast();
 
   const toast = document.createElement('div');
   toast.className = 'toast';
@@ -1625,6 +1631,7 @@ function applyStaticTranslations() {
 }
 
 async function setLanguage(code, { persist = false, render = true } = {}) {
+  const requestId = ++languageRequestId;
   const requested = normalizeLanguageCode(code);
   let target = requested;
   let bundle = null;
@@ -1632,6 +1639,7 @@ async function setLanguage(code, { persist = false, render = true } = {}) {
   try {
     bundle = await loadLanguageBundle(target);
   } catch {
+    if (requestId !== languageRequestId) return;
     target = normalizeLanguageCode(getCurrentLanguage().code);
     try {
       bundle = await loadLanguageBundle(target);
@@ -1639,6 +1647,7 @@ async function setLanguage(code, { persist = false, render = true } = {}) {
       bundle = null;
     }
   }
+  if (requestId !== languageRequestId) return;
 
   const language = setCurrentLanguage(target, bundle);
   state.language = language.code;
@@ -1651,6 +1660,7 @@ async function setLanguage(code, { persist = false, render = true } = {}) {
   const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
   if (appleTitle) appleTitle.setAttribute('content', t('app.name'));
 
+  clearToast();
   applyStaticTranslations();
   for (const select of languageSelects) select.value = language.code;
   syncLanguagePickers();
@@ -1663,7 +1673,6 @@ async function setLanguage(code, { persist = false, render = true } = {}) {
   updateLiveSummary();
   renderMemory();
   if (state.screen === 'game' && state.game) {
-    if (dom.stopButton) dom.stopButton.dataset.mode = '';
     updateTimerUI();
     renderPlayStage();
   }
