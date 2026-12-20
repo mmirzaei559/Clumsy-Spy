@@ -40,7 +40,7 @@ const SPLASH_EXIT_DURATION_MS = 400;
 const REVEAL_DURATION_MS = 5000;
 const REVEAL_TICK_MS = 80;
 const TIMER_TICK_MS = 200;
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const WHEEL_ORDER = ['players', 'spies', 'level', 'minutes'];
 
 const state = {
@@ -1449,7 +1449,13 @@ function setupLanguagePickers(languages) {
 
     const scrollActiveIntoView = () => {
       const active = picker.items[picker.activeIndex];
-      if (active) active.scrollIntoView({ block: 'nearest' });
+      if (!active) return;
+      const top = active.offsetTop;
+      const bottom = top + active.offsetHeight;
+      const viewTop = menu.scrollTop;
+      const viewBottom = viewTop + menu.clientHeight;
+      if (top < viewTop + 4) menu.scrollTop = Math.max(0, top - 6);
+      else if (bottom > viewBottom - 4) menu.scrollTop = bottom - menu.clientHeight + 6;
     };
 
     const setActive = (index) => {
@@ -1473,6 +1479,44 @@ function setupLanguagePickers(languages) {
     };
     picker.close = closeMenu;
 
+    const positionMenu = () => {
+      if (!picker.isOpen) return;
+      const margin = 10;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const anchor = trigger.getBoundingClientRect();
+      const gap = 8;
+
+      menu.style.left = '0px';
+      menu.style.top = '0px';
+      menu.style.maxHeight = 'none';
+
+      const menuWidth = menu.offsetWidth;
+      const maxHeight = Math.min(300, Math.floor(viewportHeight * 0.52));
+      const naturalHeight = menu.scrollHeight + 2;
+      const desiredHeight = Math.min(naturalHeight, maxHeight);
+      const spaceBelow = viewportHeight - anchor.bottom - gap - margin;
+      const spaceAbove = anchor.top - gap - margin;
+
+      let placement = 'below';
+      let available = spaceBelow;
+      if (spaceBelow < desiredHeight && spaceAbove > spaceBelow) {
+        placement = 'above';
+        available = spaceAbove;
+      }
+      const menuHeight = Math.max(80, Math.min(maxHeight, available));
+      const top = placement === 'above'
+        ? Math.max(margin, anchor.top - gap - menuHeight)
+        : Math.min(anchor.bottom + gap, viewportHeight - margin - 80);
+      const maxLeft = Math.max(margin, viewportWidth - menuWidth - margin);
+      const left = Math.min(Math.max(margin, anchor.right - menuWidth), maxLeft);
+
+      menu.dataset.placement = placement;
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(Math.max(margin, top))}px`;
+      menu.style.maxHeight = `${Math.round(menuHeight)}px`;
+    };
+
     const openMenu = () => {
       closeAllLanguageMenus(picker);
       if (picker.isOpen) return;
@@ -1482,6 +1526,7 @@ function setupLanguagePickers(languages) {
       menu.hidden = false;
       const selectedIndex = picker.items.findIndex((item) => item.dataset.code === select.value);
       setActive(selectedIndex >= 0 ? selectedIndex : 0);
+      positionMenu();
       window.requestAnimationFrame(() => {
         if (picker.isOpen) scrollActiveIntoView();
       });
@@ -1547,6 +1592,23 @@ function setupLanguagePickers(languages) {
     document.addEventListener('pointerdown', (event) => {
       if (picker.isOpen && !root.contains(event.target)) closeMenu();
     });
+
+    const repositionMenu = () => {
+      if (!picker.isOpen) return;
+      positionMenu();
+      scrollActiveIntoView();
+    };
+    window.addEventListener('resize', repositionMenu);
+    window.addEventListener('orientationchange', repositionMenu);
+    window.addEventListener('scroll', (event) => {
+      if (!picker.isOpen) return;
+      if (event.target === menu || (event.target instanceof Node && menu.contains(event.target))) return;
+      closeMenu();
+    }, true);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', repositionMenu);
+      window.visualViewport.addEventListener('scroll', repositionMenu);
+    }
   });
 
   syncLanguagePickers();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jasoos-web-v1.2.5';
+const CACHE_NAME = 'jasoos-web-v1.2.6';
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -8,7 +8,9 @@
     max(22px, calc(env(safe-area-inset-bottom) + 12px));
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .brand-row {
@@ -27,7 +29,7 @@ html[dir='ltr'] .brand-row {
 }
 
 .setup-content {
-  flex: 1 1 auto;
+  flex: 1 0 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -133,14 +135,16 @@ html[dir='ltr'] .brand-row {
 }
 
 .language-menu {
-  position: absolute;
+  position: fixed;
   z-index: 70;
-  top: calc(100% + 8px);
-  inset-inline-end: 0;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
   width: max-content;
   min-width: 190px;
-  max-width: min(250px, calc(100vw - 28px));
-  max-height: min(288px, 46vh);
+  max-width: min(260px, calc(100vw - 20px));
+  max-height: min(300px, 52vh);
   margin: 0;
   padding: 6px;
   display: flex;
@@ -159,6 +163,10 @@ html[dir='ltr'] .brand-row {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
   animation: languageMenuIn 0.16s ease-out both;
+}
+
+.language-menu[data-placement='above'] {
+  transform-origin: bottom center;
 }
 
 .language-menu::-webkit-scrollbar {
@@ -238,6 +246,7 @@ html[dir='ltr'] .brand-row {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  max-width: 100%;
   margin: 0;
   padding: 5px 12px 5px 11px;
   border: 1px solid var(--border);
@@ -247,6 +256,7 @@ html[dir='ltr'] .brand-row {
   font-size: 11.5px;
   font-weight: 650;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .eyebrow__dot {
@@ -264,6 +274,7 @@ html[dir='ltr'] .brand-row {
   line-height: 1.3;
   letter-spacing: -0.02em;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .hero-sub {
@@ -272,6 +283,7 @@ html[dir='ltr'] .brand-row {
   font-size: 13px;
   font-weight: 450;
   line-height: 1.85;
+  overflow-wrap: anywhere;
 }
 
 .picker-card {
@@ -442,6 +454,7 @@ html[dir='ltr'] .brand-row {
   color: var(--muted);
   font-size: 11.5px;
   line-height: 1.7;
+  min-width: 0;
 }
 
 .picker-summary {
@@ -449,9 +462,11 @@ html[dir='ltr'] .brand-row {
   flex-wrap: wrap;
   align-items: center;
   gap: 3px 6px;
+  min-width: 0;
   color: var(--text-soft);
   font-size: 11.5px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .picker-summary .sep {
@@ -463,10 +478,12 @@ html[dir='ltr'] .brand-row {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-width: 0;
   color: var(--muted);
   font-size: 10.5px;
   font-weight: 500;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .picker-hint svg {
@@ -521,6 +538,7 @@ html[dir='ltr'] .brand-row {
   font-size: 13px;
   font-weight: 750;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .memory-title-wrap p {
@@ -529,6 +547,7 @@ html[dir='ltr'] .brand-row {
   font-size: 10.5px;
   font-weight: 450;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .cycle-badge {
@@ -572,6 +591,7 @@ html[dir='ltr'] .brand-row {
   color: var(--muted);
   font-size: 10.5px;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .memory-stats b {
@@ -609,14 +629,18 @@ html[dir='ltr'] .brand-row {
   color: var(--muted);
   font-size: 10.5px;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .level-chip b {
   color: var(--text-soft);
   font-size: 10px;
   font-weight: 650;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .level-chip.is-active {
@@ -647,6 +671,7 @@ html[dir='ltr'] .brand-row {
 .btn-start svg {
   width: 19px;
   height: 19px;
+  flex: 0 0 auto;
 }
 
 .cta-hint {
@@ -669,6 +694,7 @@ html[dir='ltr'] .brand-row {
   font-weight: 550;
   line-height: 1.8;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 370px) {
@@ -695,7 +721,7 @@ html[dir='ltr'] .brand-row {
   .level-chip b { font-size: 9.5px; }
 }
 
-@media (max-height: 710px) and (max-width: 560px) {
+@media (max-height: 800px) and (max-width: 560px) {
   :root { --wheel-row-h: 46px; }
 
   .setup-screen {

@@ -38,7 +38,7 @@ html[dir='ltr'] .game-topbar {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: clamp(8px, 1.4vh, 14px);
   overflow: hidden;
 }
 
@@ -83,17 +83,21 @@ html[dir='ltr'] .game-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 
 .timer-label-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .timer-label-wrap svg {
@@ -106,6 +110,7 @@ html[dir='ltr'] .game-topbar {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  max-width: 100%;
   padding: 4px 9px;
   border-radius: 999px;
   background: var(--chip-bg);
@@ -113,7 +118,9 @@ html[dir='ltr'] .game-topbar {
   font-size: 10.5px;
   font-weight: 650;
   line-height: 1.5;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
   transition: background 0.25s ease, color 0.25s ease;
 }
 
@@ -177,12 +184,13 @@ html[dir='ltr'] .game-topbar {
 
 .timer-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .timer-actions .btn {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 8px 10px;
   border-radius: 14px;
@@ -200,7 +208,25 @@ html[dir='ltr'] .game-topbar {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.play-stage::-webkit-scrollbar {
+  width: 5px;
+}
+
+.play-stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.play-stage::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border-strong);
 }
 
 .play-stage.stage-enter {
@@ -214,6 +240,7 @@ html[dir='ltr'] .game-topbar {
 
 .turn-head {
   flex: 0 0 auto;
+  min-width: 0;
   padding: 2px 6px 0;
   display: flex;
   flex-direction: column;
@@ -224,7 +251,10 @@ html[dir='ltr'] .game-topbar {
 .turn-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  max-width: 100%;
   margin-bottom: 8px;
   padding: 5px 12px;
   border: 1px solid var(--mallard-border);
@@ -234,6 +264,7 @@ html[dir='ltr'] .game-topbar {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .turn-eyebrow svg {
@@ -249,20 +280,23 @@ html[dir='ltr'] .game-topbar {
 
 .turn-head h2 {
   margin: 0;
+  max-width: 100%;
   color: var(--text);
   font-size: clamp(20px, 5.4vw, 25px);
   font-weight: 850;
   line-height: 1.45;
   letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 
 .turn-sub {
-  max-width: 350px;
+  max-width: min(350px, 100%);
   margin: 5px 0 0;
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 450;
   line-height: 1.8;
+  overflow-wrap: anywhere;
 }
 
 .word-card {
@@ -341,24 +375,29 @@ html[dir='ltr'] .game-topbar {
 }
 
 .word-card__cta {
+  max-width: 100%;
   color: var(--text);
   font-size: clamp(21px, 5.8vw, 26px);
   font-weight: 850;
   line-height: 1.3;
   letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 
 .word-card__hint {
+  max-width: 100%;
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 450;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .word-card__chip {
   position: absolute;
   top: 14px;
   right: 15px;
+  max-width: calc(100% - 30px);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -370,7 +409,9 @@ html[dir='ltr'] .game-topbar {
   font-size: 10px;
   font-weight: 650;
   line-height: 1.5;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .word-card__chip svg {
@@ -525,12 +566,18 @@ html[dir='ltr'] .game-topbar {
 
 .stage-actions {
   flex: 0 0 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
 
-.stage-actions .btn { width: 100%; }
+.stage-actions .btn {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.4;
+}
 
 .btn-next { min-height: 54px; }
 
@@ -583,13 +630,17 @@ html[dir='ltr'] .game-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 
 .clue-badge {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 5px;
+  max-width: 100%;
   padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -598,26 +649,31 @@ html[dir='ltr'] .game-topbar {
   font-size: 11px;
   font-weight: 650;
   line-height: 1.5;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .clue-badge svg {
   width: 13px;
   height: 13px;
+  flex: 0 0 auto;
 }
 
 .clue-counter {
+  min-width: 0;
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .clue-text {
   position: relative;
   flex: 1;
   min-height: 82px;
+  max-width: 100%;
   padding: 8px 4px;
   display: flex;
   align-items: center;
@@ -629,6 +685,7 @@ html[dir='ltr'] .game-topbar {
   letter-spacing: -0.01em;
   text-align: center;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .clue-text.is-changing {
@@ -664,16 +721,19 @@ html[dir='ltr'] .game-topbar {
 .clue-nav {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
 .clue-nav .btn {
   width: 100%;
+  min-width: 0;
   min-height: 42px;
   padding: 8px 10px;
   border-radius: 14px;
   font-size: 12.5px;
+  white-space: normal;
+  line-height: 1.4;
 }
 
 .clue-tip {
@@ -689,6 +749,7 @@ html[dir='ltr'] .game-topbar {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.85;
+  overflow-wrap: anywhere;
 }
 
 .clue-tip svg {
@@ -706,8 +767,8 @@ html[dir='ltr'] .game-topbar {
 
 .report-card {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 1 0;
+  min-height: clamp(120px, 22vh, 170px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -722,7 +783,8 @@ html[dir='ltr'] .game-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   margin-bottom: 9px;
 }
 
@@ -730,6 +792,10 @@ html[dir='ltr'] .game-topbar {
   display: flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
+}
+
+.report-title > div {
   min-width: 0;
 }
 
@@ -756,6 +822,7 @@ html[dir='ltr'] .game-topbar {
   font-size: 13px;
   font-weight: 750;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .report-title p {
@@ -764,6 +831,7 @@ html[dir='ltr'] .game-topbar {
   font-size: 10.5px;
   font-weight: 450;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .report-list {
@@ -793,6 +861,7 @@ html[dir='ltr'] .game-topbar {
   color: var(--muted);
   font-size: 11.5px;
   line-height: 1.85;
+  overflow-wrap: anywhere;
 }
 
 .report-item:last-child {
@@ -870,16 +939,19 @@ html[dir='ltr'] .game-topbar {
 
 .modal__actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .modal__actions .btn {
   width: 100%;
+  min-width: 0;
   min-height: 48px;
   padding: 10px 12px;
   border-radius: 15px;
   font-size: 13px;
+  white-space: normal;
+  line-height: 1.4;
 }
 
 .modal--contact {
@@ -1077,7 +1149,7 @@ html[dir='ltr'] .game-topbar {
   }
 }
 
-@media (max-height: 710px) and (max-width: 560px) {
+@media (max-height: 800px) and (max-width: 560px) {
   .game-screen {
     padding-top: max(8px, env(safe-area-inset-top));
     padding-bottom: max(9px, calc(env(safe-area-inset-bottom) + 4px));
@@ -1185,7 +1257,7 @@ html[dir='ltr'] .game-topbar {
 
   .report-card {
     flex: 1 1 0;
-    min-height: 0;
+    min-height: 118px;
     padding: 8px 10px 8px;
     border-radius: 18px;
   }
@@ -1202,5 +1274,5 @@ html[dir='ltr'] .game-topbar {
   .clue-tip { display: none; }
   .clue-card { min-height: 132px; }
   .word-card { min-height: 138px; }
-  .report-card { padding-top: 7px; padding-bottom: 6px; }
+  .report-card { min-height: 104px; padding-top: 7px; padding-bottom: 6px; }
 }
