@@ -378,10 +378,10 @@ async function runMainFlow() {
     assert.ok(style.dx <= 2, `word must be horizontally centered (${style.dx})`);
     assert.ok(style.dy <= 5, `word must be vertically centered (${style.dy})`);
     if (role === 'جاسوس') {
-      assert.equal(style.fontSize, '18px');
+      assert.equal(style.fontSize, '15px');
       assert.ok(style.className.includes('word-text--spy'));
     } else {
-      assert.equal(style.fontSize, '24px');
+      assert.equal(style.fontSize, '29px');
       assert.equal(style.className.includes('word-text--spy'), false);
     }
     return role;
@@ -984,7 +984,7 @@ async function runResponsiveAndLightFlows() {
   });
   assert.equal(lightBadge.fontSize, '14px');
   assert.ok(Number(lightBadge.fontWeight) >= 700);
-  assert.equal(lightBadge.numberColor, 'rgb(36, 161, 156)', 'player numbers must use mallard teal in light theme');
+  assert.equal(lightBadge.numberColor, 'rgb(2, 61, 84)', 'player numbers must use light-theme navy in light theme');
   const lightPalette = await page.evaluate(() => {
     const styles = getComputedStyle(document.documentElement);
     return {
@@ -995,10 +995,10 @@ async function runResponsiveAndLightFlows() {
     };
   });
   assert.deepEqual(lightPalette, {
-    bg: '#FAEEE7',
-    accent: '#24A19C',
-    text: '#325288',
-    accent2: '#D96098',
+    bg: '#F7FAF1',
+    accent: '#023D54',
+    text: '#023D54',
+    accent2: '#9A6735',
   });
   await assertNoHorizontalOverflow(page, 'light game handoff');
   await shot(page, 'game-handoff-light');

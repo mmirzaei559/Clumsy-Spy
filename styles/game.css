@@ -451,7 +451,7 @@ html[dir='ltr'] .game-topbar {
   margin: 0;
   overflow-wrap: anywhere;
   color: #fff;
-  font-size: 24px;
+  font-size: 29px;
   font-weight: 750;
   line-height: 1.45;
   letter-spacing: 0.005em;
@@ -461,7 +461,7 @@ html[dir='ltr'] .game-topbar {
 }
 
 .word-text--spy {
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: 0.035em;
 }
@@ -1218,8 +1218,8 @@ html[dir='ltr'] .game-topbar {
   .word-card__hint { font-size: 10px; line-height: 1.5; }
   .word-card__chip { top: 9px; right: 10px; padding: 3px 7px; font-size: 9px; }
   .word-card__role-label { top: 10px; font-size: 9.5px; }
-  .word-text { font-size: 22px; line-height: 1.35; }
-  .word-text--spy { font-size: 16px; }
+  .word-text { font-size: 26px; line-height: 1.35; }
+  .word-text--spy { font-size: 13.5px; }
   .word-card__foot { bottom: 10px; left: 14px; right: 14px; font-size: 9.5px; }
   .word-card__hidden-title { font-size: 14px; }
 

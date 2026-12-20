@@ -15,6 +15,7 @@ export const ICONS = {
   check: stroke('<path d="M20 6 9 17l-5-5"/>', '2.2'),
   close: stroke('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', '2'),
   sparkles: stroke('<path d="m12 3-1.9 5.1L5 10l5.1 1.9L12 17l1.9-5.1L19 10l-5.1-1.9Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/>'),
+  chat: stroke('<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.2 9.2 0 0 1-4-.9L3 21l1.9-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12.5 10.5h.01M16.5 10.5h.01"/>'),
   lock: stroke('<rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
   book: stroke('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>'),
   info: stroke('<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),

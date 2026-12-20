@@ -40,7 +40,7 @@ const SPLASH_EXIT_DURATION_MS = 400;
 const REVEAL_DURATION_MS = 5000;
 const REVEAL_TICK_MS = 80;
 const TIMER_TICK_MS = 200;
-const APP_VERSION = '1.1.2';
+const APP_VERSION = '1.1.3';
 const WHEEL_ORDER = ['players', 'spies', 'level', 'minutes'];
 
 const state = {
@@ -888,7 +888,7 @@ function discussionHTML(game) {
 
   return `
     <div class="turn-head">
-      <span class="turn-eyebrow">${ICONS.sparkles} ${escapeHTML(t('discussion.eyebrow'))}</span>
+      <span class="turn-eyebrow">${ICONS.chat} ${escapeHTML(t('discussion.eyebrow'))}</span>
       <h2 id="game-title">${escapeHTML(t('discussion.title'))}</h2>
       <p class="turn-sub">${escapeHTML(t('discussion.sub'))}</p>
     </div>
